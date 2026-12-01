@@ -88,7 +88,7 @@ if run_analysis
             'Pz', 'POz', 'PO3', 'PO7', 'O1', 'O2', 'PO4', 'PO8', 'P4', 'P8', 'T8', 'C4', 'Cz', 'FC2', 'FC6', 'F4', 'AF4', 'AFz'}));
 
         %% Decoder
-        params.nreps = 50; %100; use 1 to debug; how many times to run the decoder to average over results? Use 100
+        params.nreps = 100; %100; use 1 to debug; how many times to run the decoder to average over results?
         params.nfold = 8;
         params.chans = eeg_chans; %posterior chans
 

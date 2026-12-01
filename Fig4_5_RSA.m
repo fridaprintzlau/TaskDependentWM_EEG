@@ -22,7 +22,7 @@ datapath = [studypath strcat(fs,'Data/EEG/Preprocessed')];  % input data
 addpath(genpath('catWM_toolbox')) %required functions
 figpath = ''; %define where to save the figures ;
 
-run_analysis = false; %run analysis or load saved results
+run_analysis = true; %run analysis or load saved results
 
 sublist = [02,06,08,09,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,29,30,31,32,33,34,36,37,38,39,40,41,42];
 nsubs = length(sublist);
@@ -161,15 +161,11 @@ else
     load(sprintf('%s%sAnalysis_output/RDM_results.mat', datapath,fs))
 end
 %% Prepare for plotting
-colorpath = '/Volumes/FridaPrintz/IncidentalWM_EEG_Exp1/scripts/toolbox/cbrewer';
+colorpath = 'catWM_toolbox/cbrewer';
 addpath(genpath(colorpath));
 cmap1 = cbrewer('div', 'PuOr', 12); %
-cmap2 = cbrewer('seq', 'Greens', 12);
-cmap3 = cbrewer('qual', 'Set1', 12);
-cmap4 = cbrewer('qual', 'Accent', 12);
-cmap5 = cbrewer('div', 'PiYG', 12);
-cmap6 = cbrewer('qual', 'Set2', 8);
-cmap7 = cbrewer('div', 'BrBG', 8);
+cmap2 = cbrewer('div', 'PiYG', 12);
+cmap3 = cbrewer('div', 'BrBG', 8);
 
 %% Plot RDMs (Figure 4A)
 
@@ -381,7 +377,6 @@ saveas(gcf, savname)
 %% Plot model fits (Figure 5)
 
 %Plot models
-cmap7 = cbrewer('div', 'BrBG', 12);
 figure('Color', 'white', 'Position', [100 100 500 400])
 colormap gray
 imagesc(squareform(stimmodel)); 
@@ -436,8 +431,6 @@ saveas(gcf, savname)
 savname = strcat(figpath, 'modelRDM_disttoboundModel.svg');
 saveas(gcf, savname)
 
-
-cmap7 = cbrewer('div', 'BrBG', 8);
 % Plot model fits
 for itask = 1:2
     toi = time_orig>=-0.5 & time_orig<=4;
@@ -450,7 +443,7 @@ for itask = 1:2
     ftype = 'gaussian';
     fsize = 0.04*fsample;
     plotdata_smooth = filtfast(plotdata,2,[],ftype,fsize);
-    plotcol = [cmap7(1,:); cmap7(end,:); cmap5(1,:); [0,0,0]];
+    plotcol = [cmap3(1,:); cmap3(end,:); cmap2(1,:); [0,0,0]];
 
     plotsubs = 1:nsubs;
     corrwin  = [0 2.2];
@@ -516,13 +509,13 @@ for itask = 1:2
     yCI95_toi = bsxfun(@times, ySEM_toi, CI95(:));
 
     figure('Color', 'white', 'Position', [100 100 300 300])
-    ax1=scatter(1.1*ones(1,length(task_toi(:,1))), task_toi(:,1), 30, cmap7(1,:), 'filled'); hold on
-    ax2=scatter(2.1*ones(1,length(task_toi(:,2))), task_toi(:,2), 30, cmap7(end,:), 'filled');
-    ax3=scatter(3.1*ones(1,length(task_toi(:,3))), task_toi(:,3), 30, cmap5(1,:), 'filled');
+    ax1=scatter(1.1*ones(1,length(task_toi(:,1))), task_toi(:,1), 30, cmap3(1,:), 'filled'); hold on
+    ax2=scatter(2.1*ones(1,length(task_toi(:,2))), task_toi(:,2), 30, cmap3(end,:), 'filled');
+    ax3=scatter(3.1*ones(1,length(task_toi(:,3))), task_toi(:,3), 30, cmap2(1,:), 'filled');
     ax1.MarkerFaceAlpha=0.5; ax2.MarkerFaceAlpha=0.5; ax3.MarkerFaceAlpha=0.5;
-    errorbar(1, yMean_toi(1,1), yCI95_toi(2,1), '.', 'color', cmap7(1,:), 'linewidth', 2, 'MarkerSize', 30)
-    errorbar(2, yMean_toi(1,2), yCI95_toi(2,2), '.', 'color', cmap7(end,:), 'linewidth', 2, 'MarkerSize', 30)
-    errorbar(3, yMean_toi(1,3), yCI95_toi(2,3), '.', 'color', cmap5(1,:), 'linewidth', 2, 'MarkerSize', 30)
+    errorbar(1, yMean_toi(1,1), yCI95_toi(2,1), '.', 'color', cmap3(1,:), 'linewidth', 2, 'MarkerSize', 30)
+    errorbar(2, yMean_toi(1,2), yCI95_toi(2,2), '.', 'color', cmap3(end,:), 'linewidth', 2, 'MarkerSize', 30)
+    errorbar(3, yMean_toi(1,3), yCI95_toi(2,3), '.', 'color', cmap2(1,:), 'linewidth', 2, 'MarkerSize', 30)
     plot([0.5:3.5], zeros(size([0.5:3.5])), 'k--')
     xlim([0.5, 3.5])
     ylim([-0.2 0.5])

@@ -9,7 +9,8 @@
 %-- 'catWM_toolbox' contains decoding, statistics and plotting functions
 %   required for running the script
 %-- Matlab 'Signal Processing Toolbox', 'Image Processing Toolbox' &
-%   'Statistics and Machine Learning toolbox'
+%   'Statistics and Machine Learning toolbox' & 'Circular Statistics
+%   Toolbox'
 
 clear all
 close all

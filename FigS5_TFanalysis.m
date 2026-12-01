@@ -42,8 +42,8 @@ toff = +3.000;
 for isub = 1:nsubs %subject loop
     %% load data
     substrg  = sprintf('S%02d',sublist(isub));
-    subpath  = sprintf('%s%s%s_WM',datapath,fs,substrg);
-    filename = sprintf('%s%s_ftEEGfinal_TF%s.mat',subpath,fs,substrg);
+    subpath  = sprintf('%s%s%s',datapath,fs,substrg);
+    filename = sprintf('%s%s%s_ftEEGfinal_TF.mat',subpath,fs,substrg);
     if ~exist(filename,'file')
         error(sprintf('%s does not exist!',filename));
     end
@@ -65,6 +65,7 @@ for isub = 1:nsubs %subject loop
         nchans   = length(chanlist);
 
         %select eeg channels
+        cfg = [];
         cfg.channel = chanlist;
         data_eeg = ft_selectdata(cfg, data);
 
@@ -91,7 +92,7 @@ for isub = 1:nsubs %subject loop
         cfg.foi        = freqoi;
         cfg.toi        = timeoi;
         cfg.taper      = 'hanning';
-        cfg.t_ftimwin  = 4./cfg.foi; % time window (s) - 5 cycles
+        cfg.t_ftimwin  = 4./cfg.foi; % time window (s) - 4 cycles
 
         % datatfr = ft_freqanalysis(cfg,data);
         datatfr = ft_freqanalysis(cfg,data_ref);
@@ -107,7 +108,7 @@ for isub = 1:nsubs %subject loop
 
     cfg = [];
     cfg.baseline     = [-0.2 -0.1];      % pre-stimulus window
-    cfg.baselinetype = 'absolute';             % log ratio (decibel)
+    cfg.baselinetype = 'absolute';             
     freq{isub} = ft_freqbaseline(cfg, datatfr);
 
 end
@@ -183,7 +184,7 @@ stat_theta = ft_freqstatistics(cfg, theta_M2S{:}, theta_M2C{:});
 stat_alpha = ft_freqstatistics(cfg, alpha_M2S{:}, alpha_M2C{:});
 
 %% Plot
-colorpath = '/Volumes/FridaPrintz/IncidentalWM_EEG_Exp1/scripts/toolbox/cbrewer';
+colorpath = 'catWM_toolbox/cbrewer';
 addpath(genpath(colorpath));
 cmap1 = cbrewer('qual', 'Set1', 12);
 cmap2 = cbrewer('qual', 'Accent', 12);
@@ -191,6 +192,7 @@ cmap3 = cbrewer('div', 'PRGn', 12);
 cmap4 = cbrewer('qual', 'Set2', 8);
 
 %Plot frontal theta
+time_axis = freq{1}.time;
 time_ind = time_axis>=-0.2 & time_axis<=2.5;
 figure()
 cfg = [];
